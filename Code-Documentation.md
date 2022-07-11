@@ -169,7 +169,7 @@ The README should provide the following pieces of information:
 *   Who maintains and contributes to the project
     
 
-Our [cookiecutter](https://drivendata.github.io/cookiecutter-data-science/) repository template will contain a README.md file which is already formatted to have headings for the suggested content and a layout for the default repository structure.
+We will create a [cookiecutter](https://drivendata.github.io/cookiecutter-data-science/) repository template will contain a README.md file which is already formatted to have headings for the suggested content and a layout for the default repository structure.
 
 A README file should only provide the information necessary for engineers and data scientists to get started using and contributing to your project. Longer documentation is best suited for wikis as described in [Feature: Project Documentation](https://novartisdevelop.atlassian.net/wiki/spaces/AIM/pages/207127675542/Feature%3A+Project+Documentation).
 
@@ -196,9 +196,9 @@ General steps to setup and use Sphinx:
 
 The steps above will be made easier by providing templates as part of a project cookiecutter template, however we recommend that the usage.rst and index.rst files are customised to best suit the project you’re working on.
 
-#### Using Sphinx to Deploy to **Gitlab** Pages
+#### Using Sphinx to Deploy to **GitLab** Pages
 
-After you have setup a Gitlab repository and pushed your code to GitLab, create a file named `.gitlab-ci.yml` in the root of your repository with the following contents:
+After you have setup a GitLab repository and pushed your code to GitLab, create a file named `.gitlab-ci.yml` in the root of your repository with the following contents:
 
 ```java
 stages:
@@ -223,26 +223,27 @@ pages:
     - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
 ```
 
-**Note** your gitlab repository will need to have CI/CD runners enabled for this to work.
+**Note** your GitLab repository will need to have CI/CD runners enabled for this to work.
 
 **TODO:** Describe how to setup sphinx to deploy to Azure DevOps
+**TODO:** Describe how to setup sphinx to deploy to GitHub
 
 Useful Links
 ------------
 
-[https://realpython.com/documenting-python-code](https://realpython.com/documenting-python-code)
+[Documenting Python Code: A complete guide - Real Python](https://realpython.com/documenting-python-code)
 
-[https://realpython.com/python-comments-guide/#python-commenting-basics](https://realpython.com/python-comments-guide/#python-commenting-basics)
+[Writing Comments in Python - Real Python](https://realpython.com/python-comments-guide/#python-commenting-basics)
 
-[https://docs.python.org/3/library/typing.html](https://docs.python.org/3/library/typing.html)
+[Typing - Python 3 Documentation](https://docs.python.org/3/library/typing.html)
 
-[https://numpydoc.readthedocs.io/en/latest/format.html](https://numpydoc.readthedocs.io/en/latest/format.html)
+[Style Guide - numpy](https://numpydoc.readthedocs.io/en/latest/format.html)
 
-[https://github.com/google/styleguide/blob/gh-pages/pyguide.md#38-comments-and-docstrings](https://github.com/google/styleguide/blob/gh-pages/pyguide.md#38-comments-and-docstrings)
+[Google Python Style Guide](https://github.com/google/styleguide/blob/gh-pages/pyguide.md#38-comments-and-docstrings)
 
-[https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes)
+[GitHub README guide](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes)
 
-[https://www.sphinx-doc.org/en/master/](https://www.sphinx-doc.org/en/master/)
+[Sphinx Documentation](https://www.sphinx-doc.org/en/master/)
 
 Best Practice Requirements
 --------------------------
