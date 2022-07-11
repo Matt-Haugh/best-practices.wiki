@@ -124,8 +124,6 @@ Useful Links
 
 [PEP8 - Style Guide for Python](https://peps.python.org/pep-0008/)
 
-[Eugene Yan's ML Design Doc Template](https://github.com/eugeneyan/ml-design-docs)
-
 Best Practice Suggestions
 --------------------------
 
