@@ -245,7 +245,7 @@ Useful Links
 
 [Sphinx Documentation](https://www.sphinx-doc.org/en/master/)
 
-Best Practice Requirements
+Best Practice Suggestions
 --------------------------
 
 *   Every module should have a docstring
