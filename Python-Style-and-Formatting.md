@@ -1,0 +1,138 @@
+Introduction
+------------
+
+Python is an incredibly forgiving programming language, making it attractive for beginners but also all to easy to overlook some bad habits. The consequences of these bad habits can range from code that is difficult to read, to errors and unexpected outputs. As a busy data scientist it may seem tempting to think that it’s sufficient for your code to run correctly and leave it at that. However, in most cases there will be other people reading and possibly using your code for a number of reasons:
+
+*   you are working on a team
+    
+*   your project will be deployed
+    
+*   someone wants to reuse/adapt your code for another project
+    
+*   your code will be reviewed (i.e. a merge request)
+    
+
+Fortunately there are several tools ([isort](https://github.com/PyCQA/isort), [flake8](https://flake8.pycqa.org/en/latest/index.html) and [black](https://black.readthedocs.io/en/stable/index.html)) we can use that make following the guidelines trivial. In this guide, we’ll provide an overview of good python styling and explain how to use the above tools to format code and highlight errors. **Note**, this topic only covers formatting, best practice relating to the quality of python code (including principles like Single-Responsibility) will be covered in a separate guide.
+
+Guide
+-----
+
+### Python Style and Formatting Conventions
+
+#### PEP 8
+
+[PEP 8](https://peps.python.org/pep-0008/) is the official style guide for python. It provides guidance on the formatting conventions to be used in order to increase the readability of python.
+
+**TODO** overall runthrough of the most important conventions.
+
+#### Import Statements
+
+For readability and functionality, import statements should always be at the top of a script or in the first cell of a notebook. Additionally, import statements should be ordered alphabetically, and broken into 3 different categories separated by a blank line:
+
+1.  Imports from the python standard library
+    
+2.  Imports from 3rd party packages
+    
+3.  Imports from the local application/package (i.e. your project source code)
+    
+
+Additionally, within each of the above categories, import statements should be listed before from statements. In the case where we are writing our data science project as a package (let’s call it my_module for this example) the import statements at the top of a script might look like the following:
+
+```py
+import os
+import re
+import sys
+from random import randint
+
+import pandas as pd
+
+from my_module.models import BinaryClassifier
+```
+
+If you’re not sure if a package is part of the python standard library or a 3rd party, you can check the list on the [python standard library website](https://docs.python.org/3/library/)).
+
+One notable exception to this is [future-imports](https://docs.python.org/3/library/__future__.html) which must appear in the module/script before any other code except docstrings.
+
+Wildcard imports (`from <module> import *`) should be avoided, as they make it unclear which names are present in the namespace, confusing both readers and many automated tools.
+
+### Automated formatting and CI/CD
+
+#### Overview
+
+In this section we’ll explain the following tools and how to set them up:
+
+*   black - a strict automated code formatter
+    
+*   isort - a tool that automates sorting of imports
+    
+*   flake8 - a tool that checks for code style and programming errors
+    
+
+**TODO**: explain the config files and provide examples
+
+#### Configuration
+
+Configuration files can be added to the project root and version controlled to ensure that everyone is using the same setup to constentantly format their code. Black and isort use a common configuration file, `pyproject.toml`, which is specified by [PEP 518](https://www.python.org/dev/peps/pep-0518/) and contains the build system requirements and settings for Python projects. Flake8 doesn’t use this file and instead a `.flake8` file must be placed in the project root. The settings below will ensure that isort and flake8 work in manner that is compatible with the formatting conventions used by black.
+
+isort and black config in the pyproject.toml file placed in the project root
+
+```java
+[tool.isort]
+line_length = 88
+profile = "black"
+skip_gitignore = true
+
+[tool.black]
+line-length = 88
+exclude = '''
+/(
+  \.toml
+  |\.sh
+  |\.git
+  |\.ini
+  |Dockerfile
+  |Jenkinfile
+)/
+'''
+```
+
+flake8 configuration in the .flake8 file placed in the project root
+
+```java
+[flake8]
+max-line-length = 88
+select = C, E, F, W, B, B950
+ignore = E121, E123, E126, E203, E226, E24, E501, E704, W503
+```
+
+#### Pre-commit Hooks
+
+**TODO** Explain what they are and how to set up hooks using the above tools
+
+#### Using a Linter with your IDE
+
+When using VSCode, to enable linting using flake8 simply set the interpreter path to the project conda environment and make sure flake8 is installed. Errors and style warnings will then be displayed whenever a file is saved, using the flake8 configuration in the project root.
+
+Useful Links
+------------
+
+[flake8 Documentation](https://flake8.pycqa.org/en/latest/index.html)
+
+[black Documentation](https://black.readthedocs.io/en/stable/index.html)
+
+[isort Documentation](https://pycqa.github.io/isort/index.html)
+
+[PEP8 - Style Guide for Python](https://peps.python.org/pep-0008/)
+
+Best Practice Suggestions
+--------------------------
+
+*   All projects should use black, isort and flake8 to ensure that code quality is consistently high
+    
+    *   The CI/CD pipeline should be setup to run flake8 checks on merge requests
+        
+    *   Pre-commit hooks are advised to ensure that code will pass these checks and streamline the workflow
+        
+
+Additional Tips
+---------------
