@@ -291,3 +291,5 @@ Additional Tips
     },
 ],
 ```
+
+Type hints for `*args` and `**kwargs` are a little unintuitive. Type checkers know that these arguments are unpacked tuples and dictionaries respectively, and understand that the arguments will be of the type `tuple[_, ...]` and `dict[str, _]`. Therefore the only type hints you to define are the types of the contained arguments, i.e. `def foo(*args: str, **kwds: int):`. [Adam Johnson](https://adamj.eu/tech/2021/05/11/python-type-hints-args-and-kwargs/) has written a short blog on this topic.
