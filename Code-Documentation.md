@@ -245,6 +245,8 @@ Useful Links
 
 [Sphinx Documentation](https://www.sphinx-doc.org/en/master/)
 
+[Eugene Yan's ML Design Doc Template](https://github.com/eugeneyan/ml-design-docs)
+
 Best Practice Suggestions
 --------------------------
 
