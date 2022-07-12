@@ -171,7 +171,7 @@ The README should provide the following pieces of information:
 
 We will create a [cookiecutter](https://drivendata.github.io/cookiecutter-data-science/) repository template will contain a README.md file which is already formatted to have headings for the suggested content and a layout for the default repository structure.
 
-A README file should only provide the information necessary for engineers and data scientists to get started using and contributing to your project. Longer documentation is best suited for wikis as described in [Feature: Project Documentation](https://novartisdevelop.atlassian.net/wiki/spaces/AIM/pages/207127675542/Feature%3A+Project+Documentation).
+A README file should only provide the information necessary for engineers and data scientists to get started using and contributing to your project. Longer documentation is best suited for wikis.
 
 ### Publishing Documentation:
 
