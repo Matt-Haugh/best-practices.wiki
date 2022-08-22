@@ -129,7 +129,7 @@ y = 6  # noqa: ABC456  # TODO: will fix this later
 Lastly, you may want to ignore violations in a whole file. A good example of this would be while committing some work in progress where non-complete sketches of desired functions and classes had been added. This can be done in two different ways:
 
 1. By explicitly adding it to our list of excluded paths (in the flake8 configuration file, see above)
-2. By adding # flake8: noqa to the file (ideally at the start of the file)
+2. By adding `# flake8: noqa` to the file (ideally at the start of the file)
 
 #### Using a Linter with your IDE
 
