@@ -113,7 +113,7 @@ ignore = E121, E123, E126, E203, E226, E24, E704, W503
 
 #### When and how to overrule the guidelines
 
-As with most things, there are exceptions to the rule. From time to time, strict adherence to the PEP8 guidelines can make your code less readable, in these instances we can add an inline comment instructing flake8 and black to ignore a specific guidelines. For example, if you have written a line that strays over the recommended line length and breaking it up makes the code harder to read you can add the following comment to the end of the line which will prevent flake8 and black from flagging or correcting specific violations: `# noqa E501`. Note that the E501 is specified, so that only a line length violation is ignored.
+As with most things, there are exceptions to the rule. From time to time, strict adherence to the PEP8 guidelines can make your code less readable, in these instances we can add an inline comment instructing flake8 and black to ignore a specific guidelines. For example, if you have written a line that strays over the recommended line length and breaking it up makes the code harder to read you can add the following comment to the end of the line which will prevent flake8 and black from flagging or correcting specific violations: `# noqa : E501`. Note that the E501 is specified, so that only a line length violation is ignored.
 
 #### Using a Linter with your IDE
 
