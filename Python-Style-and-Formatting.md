@@ -105,6 +105,7 @@ flake8 configuration in the .flake8 file placed in the project root
 max-line-length = 88
 select = C, E, F, W, B, B950
 ignore = E121, E123, E126, E203, E226, E24, E704, W503
+exclude = path_to/excluded_file.py
 ```
 
 #### Pre-commit Hooks
@@ -114,6 +115,21 @@ ignore = E121, E123, E126, E203, E226, E24, E704, W503
 #### When and how to overrule the guidelines
 
 As with most things, there are exceptions to the rule. From time to time, strict adherence to the PEP8 guidelines can make your code less readable, in these instances we can add an inline comment instructing flake8 and black to ignore a specific guidelines. For example, if you have written a line that strays over the recommended line length and breaking it up makes the code harder to read you can add the following comment to the end of the line which will prevent flake8 and black from flagging or correcting specific violations: `# noqa : E501`. Note that the E501 is specified, so that only a line length violation is ignored.
+
+If there are multiple violations that you wish to ignore, you can list all of the codes separated by commas: `# noqa: E731,E123`. Finally, if you have a particularly bad line of code, you can ignore every error using simply `# noqa` with nothing after it. Some other useful variations from the flake8 documentation examples are included below.
+
+```
+# mypy requires `# type: ignore` to appear first
+x = 5  # type: ignore  # noqa: ABC123
+
+# can use to add useful user information to a noqa comment
+y = 6  # noqa: ABC456  # TODO: will fix this later
+```
+
+Lastly, you may want to ignore violations in a whole file. A good example of this would be while committing some work in progress where non-complete sketches of desired functions and classes had been added. This can be done in two different ways:
+
+1. By explicitly adding it to our list of excluded paths (in the flake8 configuration file, see above)
+2. By adding # flake8: noqa to the file (ideally at the start of the file)
 
 #### Using a Linter with your IDE
 
