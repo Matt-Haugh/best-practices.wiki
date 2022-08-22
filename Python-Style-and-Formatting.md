@@ -104,12 +104,16 @@ flake8 configuration in the .flake8 file placed in the project root
 [flake8]
 max-line-length = 88
 select = C, E, F, W, B, B950
-ignore = E121, E123, E126, E203, E226, E24, E501, E704, W503
+ignore = E121, E123, E126, E203, E226, E24, E704, W503
 ```
 
 #### Pre-commit Hooks
 
 **TODO** Explain what they are and how to set up hooks using the above tools
+
+#### When and how to overrule the guidelines
+
+As with most things, there are exceptions to the rule. From time to time, strict adherence to the PEP8 guidelines can make your code less readable, in these instances we can add an inline comment instructing flake8 and black to ignore a specific guidelines. For example, if you have written a line that strays over the recommended line length and breaking it up makes the code harder to read you can add the following comment to the end of the line which will prevent flake8 and black from flagging or correcting specific violations: `# noqa E501`. Note that the E501 is specified, so that only a line length violation is ignored.
 
 #### Using a Linter with your IDE
 
