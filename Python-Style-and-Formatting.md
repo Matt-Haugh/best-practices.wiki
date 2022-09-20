@@ -3,7 +3,7 @@ DRAFT
 Introduction
 ------------
 
-Python is an incredibly forgiving programming language, making it attractive for beginners but also all to easy to overlook some bad habits. The consequences of these bad habits can range from code that is difficult to read, to errors and unexpected outputs. As a busy data scientist it may seem tempting to think that it’s sufficient for your code to run correctly and leave it at that. However, in most cases there will be other people reading and possibly using your code for a number of reasons:
+Python is an incredibly forgiving programming language, making it attractive for beginners but also all too easy to overlook some bad habits. The consequences of these bad habits can range from code that is difficult to read, to errors and unexpected outputs. As a busy data scientist it may seem tempting to think that it’s sufficient for your code to run correctly and leave it at that. However, in most cases there will be other people reading and possibly using your code for a number of reasons:
 
 *   you are working on a team
     
