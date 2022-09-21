@@ -104,7 +104,7 @@ flake8 configuration in the .flake8 file placed in the project root
 [flake8]
 max-line-length = 88
 select = C, E, F, W, B, B950
-ignore = E121, E123, E126, E203, E226, E24, E704, W503
+ignore = E121, E126, E203, E226, E24, E704, W503
 exclude = path_to/excluded_file.py
 ```
 
