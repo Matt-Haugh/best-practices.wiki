@@ -72,8 +72,6 @@ In this section we’ll explain the following tools and how to set them up:
 *   mypy - a tool that provides static type checking for python
     
 
-**TODO**: explain the config files and provide examples
-
 #### Configuration
 
 Configuration files can be added to the project root and version controlled to ensure that everyone is using the same setup to constentantly format their code. Black, isort and mypy use a common configuration file, `pyproject.toml`, which is specified by [PEP 518](https://www.python.org/dev/peps/pep-0518/) and contains the build system requirements and settings for Python projects. Flake8 doesn’t use this file and instead a `.flake8` file must be placed in the project root. The settings below will ensure that isort and flake8 work in manner that is compatible with the formatting conventions used by black (as far as I'm aware, mypy shouldn't need to be configured to align with black).
