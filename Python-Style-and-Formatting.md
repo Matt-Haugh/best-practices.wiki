@@ -14,7 +14,7 @@ Python is an incredibly forgiving programming language, making it attractive for
 *   your code will be reviewed (i.e. a merge request)
     
 
-Fortunately there are several tools ([isort](https://github.com/PyCQA/isort), [flake8](https://flake8.pycqa.org/en/latest/index.html) and [black](https://black.readthedocs.io/en/stable/index.html)) we can use that make following the guidelines trivial. In this guide, we’ll provide an overview of good python styling and explain how to use the above tools to format code and highlight errors. **Note**, this topic only covers formatting, best practice relating to the quality of python code (including principles like Single-Responsibility) will be covered in a separate guide.
+Fortunately there are several tools ([isort](https://github.com/PyCQA/isort), [flake8](https://flake8.pycqa.org/en/latest/index.html), [mypy](https://mypy.readthedocs.io/en/stable/index.html) and [black](https://black.readthedocs.io/en/stable/index.html)) we can use that make following the guidelines trivial. In this guide, we’ll provide an overview of good python styling and explain how to use the above tools to format code and highlight errors. **Note**, this topic only covers formatting, best practice relating to the quality of python code (including principles like Single-Responsibility) will be covered in a separate guide.
 
 Guide
 -----
@@ -68,22 +68,19 @@ In this section we’ll explain the following tools and how to set them up:
 *   isort - a tool that automates sorting of imports
     
 *   flake8 - a tool that checks for code style and programming errors
+
+*   mypy - a tool that provides static type checking for python
     
 
 **TODO**: explain the config files and provide examples
 
 #### Configuration
 
-Configuration files can be added to the project root and version controlled to ensure that everyone is using the same setup to constentantly format their code. Black and isort use a common configuration file, `pyproject.toml`, which is specified by [PEP 518](https://www.python.org/dev/peps/pep-0518/) and contains the build system requirements and settings for Python projects. Flake8 doesn’t use this file and instead a `.flake8` file must be placed in the project root. The settings below will ensure that isort and flake8 work in manner that is compatible with the formatting conventions used by black.
+Configuration files can be added to the project root and version controlled to ensure that everyone is using the same setup to constentantly format their code. Black, isort and mypy use a common configuration file, `pyproject.toml`, which is specified by [PEP 518](https://www.python.org/dev/peps/pep-0518/) and contains the build system requirements and settings for Python projects. Flake8 doesn’t use this file and instead a `.flake8` file must be placed in the project root. The settings below will ensure that isort and flake8 work in manner that is compatible with the formatting conventions used by black (as far as I'm aware, mypy shouldn't need to be configured to align with black).
 
-isort and black config in the pyproject.toml file placed in the project root
+black, isort and mypy config in the pyproject.toml file placed in the project root
 
 ```java
-[tool.isort]
-line_length = 88
-profile = "black"
-skip_gitignore = true
-
 [tool.black]
 line-length = 88
 exclude = '''
@@ -96,6 +93,18 @@ exclude = '''
   |Jenkinfile
 )/
 '''
+
+[tool.isort]
+line_length = 88
+profile = "black"
+skip_gitignore = true
+
+[tool.mypy]
+[[tool.mypy.overrides]]
+module = [
+    "package_that_is_not_typed",
+]
+ignore_missing_imports = true
 ```
 
 flake8 configuration in the .flake8 file placed in the project root
@@ -107,6 +116,8 @@ select = C, E, F, W, B, B950
 ignore = E121, E126, E203, E226, E24, E704, W503
 exclude = path_to/excluded_file.py
 ```
+
+Note: in the above example, no configuration is required for mypy but we've provided an example of how to specify packages which shouldn't be type checked. This is typically done if the package itself doesn't have type hints.
 
 #### Pre-commit Hooks
 
@@ -144,12 +155,14 @@ Useful Links
 
 [isort Documentation](https://pycqa.github.io/isort/index.html)
 
+[mypy Documentation](https://mypy.readthedocs.io/en/stable/index.html)
+
 [PEP8 - Style Guide for Python](https://peps.python.org/pep-0008/)
 
 Best Practice Suggestions
 --------------------------
 
-*   All projects should use black, isort and flake8 to ensure that code quality is consistently high
+*   All projects should use black, isort, mypy and flake8 to ensure that code quality is consistently high
     
     *   The CI/CD pipeline should be setup to run flake8 checks on merge requests
         
