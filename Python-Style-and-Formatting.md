@@ -127,11 +127,11 @@ Note: in the above example, no configuration is required for mypy but we've prov
 
 As with most things, there are exceptions to the rule. From time to time, strict adherence to the PEP8 guidelines can make your code less readable, in these instances we can add an inline comment instructing flake8 and black to ignore a specific guidelines. For example, if you have written a line that strays over the recommended line length and breaking it up makes the code harder to read you can add the following comment to the end of the line which will prevent flake8 and black from flagging or correcting specific violations: `# noqa : E501`. Note that the E501 is specified, so that only a line length violation is ignored.
 
-If there are multiple violations that you wish to ignore, you can list all of the codes separated by commas: `# noqa: E731,E123`. Finally, if you have a particularly bad line of code, you can ignore every error using simply `# noqa` with nothing after it. Some other useful variations from the flake8 documentation examples are included below.
+If there are multiple violations that you wish to ignore, you can list all of the codes separated by commas: `# noqa: E731,E123`. Finally, if you have a particularly bad line of code, you can ignore every error using simply `# noqa` with nothing after it. Some other useful variations from the flake8 and [mypy](https://mypy.readthedocs.io/en/stable/type_inference_and_annotations.html?highlight=type%3A%20ignore#silencing-type-errors) documentation examples are included below.
 
-```
+```python
 # mypy requires `# type: ignore` to appear first
-x = 5  # type: ignore  # noqa: ABC123
+except ExceptionToCheck as e:  # type: ignore  # exceptions should not be type checked.
 
 # can use to add useful user information to a noqa comment
 y = 6  # noqa: ABC456  # TODO: will fix this later
@@ -164,7 +164,7 @@ Best Practice Suggestions
 
 *   All projects should use black, isort, mypy and flake8 to ensure that code quality is consistently high
     
-    *   The CI/CD pipeline should be setup to run flake8 checks on merge requests
+    *   The CI/CD pipeline should be setup to run checks on merge requests
         
     *   Pre-commit hooks are advised to ensure that code will pass these checks and streamline the workflow
         
