@@ -93,6 +93,9 @@ exclude = '''
 '''
 
 [tool.isort]
+multi_line_output = 3
+include_trailing_comma = true
+force_grid_wrap = 0
 line_length = 88
 profile = "black"
 skip_gitignore = true
@@ -117,9 +120,29 @@ exclude = path_to/excluded_file.py
 
 Note: in the above example, no configuration is required for mypy but we've provided an example of how to specify packages which shouldn't be type checked. This is typically done if the package itself doesn't have type hints.
 
-#### Pre-commit Hooks
+#### Git Hooks and Pre-commit 
 
-**TODO** Explain what they are and how to set up hooks using the above tools
+Git hooks are scripts that run when you run git commands, typically these are used to run code quality checks to ensure that code with basic errors are caught before they are committed to a repository. [Pre-commit](https://pre-commit.com/) is a tool that is used to simply configuration and management of git hooks, allowing a setup to be packaged with a code repository. 
+
+Pre-commit configuration
+```json
+repos:
+  - repo: https://github.com/PyCQA/isort
+    rev: 5.10.1
+    hooks:
+      - id: isort
+  - repo: https://github.com/PyCQA/flake8
+    rev: 5.0.4
+    hooks:
+      - id: flake8
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: 'v0.971'
+    hooks:
+    -   id: mypy
+        args: [--ignore-missing-imports, --follow-imports=silent]
+        additional_dependencies: [types-python-dateutil, types-pyyaml, types-requests]
+
+```
 
 #### When and how to overrule the guidelines
 
