@@ -124,6 +124,8 @@ Note: in the above example, no configuration is required for mypy but we've prov
 
 Git hooks are scripts that run when you run git commands, typically these are used to run code quality checks to ensure that code with basic errors are caught before they are committed to a repository. [Pre-commit](https://pre-commit.com/) is a tool that is used to simplify configuration and management of git hooks, allowing a setup to be packaged with a code repository. Using pre-commit is as simple as installing the package in your project environment and creating a configuration file (`.pre-commit-config.yaml` see below for example contents) in the project root directory. Then in the terminal run the following command `pre-commit install` and the setup should be complete and the checks will run next time you make a commit. Pre-commit is very flexible and can be configured to run only on specific commands and with multiple different checks. The example configuration below will run isort, flake8 and mypy every time a commit is made and highlight errors in the code. It is also possible to disable specific checks (i.e. `SKIP=flake8 git commit -m "foo"`) or all pre-commit checks (i.e. `git commit -m "foo" --no-verify`) if required.
 
+TODO: Use in CI/CD setups
+
 Sample pre-commit configuration .pre-commit-config.yaml
 ```
 repos:
@@ -180,6 +182,8 @@ Useful Links
 [mypy Documentation](https://mypy.readthedocs.io/en/stable/index.html)
 
 [PEP8 - Style Guide for Python](https://peps.python.org/pep-0008/)
+
+[Pre-commit](https://pre-commit.com/)
 
 Best Practice Suggestions
 --------------------------
