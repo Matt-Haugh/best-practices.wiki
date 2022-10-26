@@ -51,7 +51,7 @@ import pandas as pd
 from my_module.models import BinaryClassifier
 ```
 
-If you’re not sure if a package is part of the python standard library or a 3rd party, you can check the list on the [python standard library website](https://docs.python.org/3/library/)).
+If you’re not sure if a package is part of the python standard library or a 3rd party, you can check the list on the [python standard library website](https://docs.python.org/3/library/).
 
 One notable exception to this is [future-imports](https://docs.python.org/3/library/__future__.html) which must appear in the module/script before any other code except docstrings.
 
