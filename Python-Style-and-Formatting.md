@@ -103,7 +103,7 @@ skip_gitignore = true
 [tool.mypy]
 [[tool.mypy.overrides]]
 module = [
-    "package_that_is_not_typed",
+    "package_that_is_not_typed", # This is a placeholder, if you're using a third party package that isn't typed include it here
 ]
 ignore_missing_imports = true
 ```
@@ -118,7 +118,7 @@ ignore = E121, E126, E203, E226, E24, E704, W503
 exclude = path_to/excluded_file.py
 ```
 
-Note: in the above example, no configuration is required for mypy but we've provided an example of how to specify packages which shouldn't be type checked. This is typically done if the package itself doesn't have type hints.
+Note: in the above example, no configuration is required for mypy but we've provided an example of how to specify packages which shouldn't be type checked. This is typically done if the package itself doesn't have type hints, some packages require installation of a [stub file](https://mypy.readthedocs.io/en/stable/stubs.html) ([pandas example](https://pypi.org/project/pandas-stubs/)) which is a separate package containing the type information.
 
 #### Git Hooks and Pre-commit 
 
@@ -130,19 +130,19 @@ Sample pre-commit configuration .pre-commit-config.yaml
 ```
 repos:
   - repo: https://github.com/PyCQA/isort
-    rev: 5.10.1
+    rev: 5.10.1  # Change this to reflect the version of isort that you have installed
     hooks:
       - id: isort
   - repo: https://github.com/PyCQA/flake8
-    rev: 5.0.4
+    rev: 5.0.4  # Change this to reflect the version of flake8 that you have installed
     hooks:
       - id: flake8
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: 'v0.971'
+    rev: 'v0.971'  # Change this to reflect the version of mypy that you have installed, note the string format
     hooks:
     -   id: mypy
         args: [--ignore-missing-imports, --follow-imports=silent]
-        additional_dependencies: [types-python-dateutil, types-pyyaml, types-requests]
+        additional_dependencies: [types-python-dateutil, types-pyyaml, types-requests]. # Update this to reflect any type-stubs you have installed
 
 ```
 Note: the type dependencies for mypy must be included in the `additional_dependencies` argument and `--follow-imports=silent` prevents mypy from reporting errors in files which have not changed when working with a local package.
