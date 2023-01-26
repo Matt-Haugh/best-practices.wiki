@@ -1,0 +1,1 @@
+Experiment tracking is the practice of tracking artifacts from the development (and deployment) of a machine learning model in such a way that the outcomes are easily reproducible.
