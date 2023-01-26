@@ -11,15 +11,7 @@ One of the most interesting aspects of working in machine learning is running ex
 
 *   You'll need to be able to recreate and deploy the best model
 
-In the following guide we’ll cover the topics below:
-
-*   Important concepts
-
-*   Tools
-
-*   Data Versioning
-    
-It's worth noting that while we refer to experiments here, the same approaches and tools can also be used to track and version models trained during the deployment lifecycle.
+*Note* while we refer to experiments here, the same approaches and tools can also be used to track and version models trained during the deployment lifecycle.
 
 Guide
 -----
