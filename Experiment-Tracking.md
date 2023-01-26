@@ -19,9 +19,7 @@ Guide
 Useful Links
 ------------
 
-[Google Python Style Guide](https://github.com/google/styleguide/blob/gh-pages/pyguide.md#38-comments-and-docstrings)
-
-[GitHub README guide](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes)
+[Designing Machine Learning Systems: Chip Huyen](https://www.oreilly.com/library/view/designing-machine-learning/9781098107956/)
 
 Best Practice Suggestions
 --------------------------
