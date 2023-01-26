@@ -25,6 +25,10 @@ Useful Links
 
 [Weights and Biases: Source Code](https://github.com/wandb/wandb/tree/latest)
 
+[Neptune AI](https://neptune.ai/blog/ml-experiment-tracking)
+
+[Google Vertex AI](https://cloud.google.com/vertex-ai/docs/ml-metadata/introduction)
+
 Best Practice Suggestions
 --------------------------
 
