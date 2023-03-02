@@ -3,3 +3,4 @@ This is a rough collection of notes that I've been putting together on various t
 Useful Links
 ------------
 [Pandas Quirks](https://github.com/chiphuyen/just-pandas-things)
+[Laszlo Sragner's Blog](https://laszlo.substack.com/)
