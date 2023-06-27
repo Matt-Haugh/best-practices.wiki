@@ -30,6 +30,9 @@ Useful Links
 
 [Google Vertex AI](https://cloud.google.com/vertex-ai/docs/ml-metadata/introduction)
 
+[Etsy blog post on observability](https://www.etsy.com/codeascraft/towards-machine-learning-observability-at-etsy)
+
+
 Best Practice Suggestions
 --------------------------
 
