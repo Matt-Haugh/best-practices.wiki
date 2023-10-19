@@ -57,6 +57,10 @@ One notable exception to this is [future-imports](https://docs.python.org/3/libr
 
 Wildcard imports (`from <module> import *`) should be avoided, as they make it unclear which names are present in the namespace, confusing both readers and many automated tools.
 
+#### Typing
+
+**TODO** overall runthrough of type hints and some practical tips.
+
 ### Automated formatting and CI/CD
 
 #### Overview
