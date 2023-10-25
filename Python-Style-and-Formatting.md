@@ -86,9 +86,9 @@ from typing import Callable, Iterator, Union, Optional
 def stringify(num: int) -> str:
     return str(num)
 
-# You can use type's specified by imported packages
+# You can use types specified by imported packages
 def generate_test_df() -> pd.DataFrame:
-    df = pd.DataFrame({a:})
+    df = pd.DataFrame(data=test_data)
     return df
 
 # Use Any if you don't know the type of something or it's too
