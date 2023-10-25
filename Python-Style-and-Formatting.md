@@ -59,6 +59,12 @@ Wildcard imports (`from <module> import *`) should be avoided, as they make it u
 
 #### Typing
 
+Python is a dynamically typed language, meaning that the type of a variable (i.e. string, int etc.) is known/determined at run-time and not at compile-time. Dynamic typing can allow a faster and more flexible programming experience, however this comes with the considerable downside of this is that bugs may be more difficult to detect and trace. Statically typed languages on the other hand, requires specification of variable type at compile-time. The advantage here is less bugs at the cost of a slightly slower and less flexible coding experience. However, while it is dynamically typed, python does facilitate static typing through type hints. In the typical data science workflow, it's typically fine to leverage dynamic typing when exploring potential solutions, but as soon as you start to package up you code in a module it's best to use type hints to reduce the likelihood of bugs and errors. Additionally, type hints serve as a form of documentation and enhancing the readability of your code.
+
+Python allows you to specify the type of variables using type hints and tools such as [mypy](https://mypy.readthedocs.io/en/stable/index.html) can be used to perform static type checking as code is written. Additionally, the [typing](https://docs.python.org/3/library/typing.html) module in the standard library provides extended type annotations to facilitate
+
+
+
 **TODO** overall runthrough of type hints and some practical tips.
 
 ### Automated formatting and CI/CD
@@ -172,7 +178,7 @@ Lastly, you may want to ignore violations in a whole file. A good example of thi
 
 #### Using a Linter with your IDE
 
-When using VSCode, to enable linting using flake8 simply set the interpreter path to the project conda environment and make sure flake8 is installed. Errors and style warnings will then be displayed whenever a file is saved, using the flake8 configuration in the project root.
+When using VSCode, to enable linting using flake8 simply set the interpreter path to the project conda environment and make sure flake8 is installed. Errors and style warnings will then be displayed whenever a file is saved, using the rules specified by flake8 configuration file in the project root.
 
 Useful Links
 ------------
