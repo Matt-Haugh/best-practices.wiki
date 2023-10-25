@@ -1,5 +1,9 @@
 This is a rough collection of notes that I've been putting together on various topics relating to developing and deploying machine learning projects. Please feel free to message me if you spot anything that looks incorrect or something that's been missed for the topic at hand!
 
+# Contents
+1. [Introduction](#introduction)
+
+
 Useful Links
 ------------
 [Pandas Quirks](https://github.com/chiphuyen/just-pandas-things)  
