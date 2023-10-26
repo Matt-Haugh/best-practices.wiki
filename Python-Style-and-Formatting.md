@@ -59,7 +59,7 @@ Wildcard imports (`from <module> import *`) should be avoided, as they make it u
 
 #### Typing
 
-Python is a dynamically typed language, meaning that the type of a variable (i.e. string, int etc.) is known/determined at run-time and not at compile-time. Dynamic typing can allow a faster and more flexible programming experience, however with this comes the considerable downside of potentially making bugs more difficult to detect and trace. Statically typed languages on the other hand, requires specification of variable type at compile-time. The advantage here is less bugs at the cost of a slightly slower and less flexible coding experience. However, while it is dynamically typed, python does facilitate static typing through type hints. In a data science workflow, it's typically fine to leverage dynamic typing when exploring potential solutions, but as soon as you start to package up your code in a module it's best to use type hints to reduce the likelihood of bugs and errors. Additionally, type hints serve as a form of documentation, enhancing the readability of your code. That said, static typing requires a non-zero amount of work, if you come across a particularly challenging piece of code to type and feel the advantages of typing don't justify effort you shouldn’t add static type checking.
+Programming languages can be either dynamically or statically typed. With dynamically typed languages the type of a variable (i.e. string, int etc.) is known/determined at run-time and not at compile-time. Statically typed languages on the other hand, require specification of variable type at compile-time. Dynamic typing can allow a faster and more flexible programming experience relative to statically typed languages, however with this comes the considerable downside of potentially making bugs more difficult to detect and trace. Python is dynamically typed, but does facilitate static typing through type hints. In a data science workflow, it's typically fine to leverage dynamic typing when exploring potential solutions, but as soon as you start to package up your code in a module it's best to use type hints to reduce the likelihood of bugs and errors. Additionally, type hints serve as a form of documentation, enhancing the readability of your code.
 
 To leverage static typing in python there are two essentials tools, 1 the [typing](https://docs.python.org/3/library/typing.html) module in the standard library which provides extended type annotations, and 2 a program to perform static type checking (we'll use [mypy](https://mypy.readthedocs.io/en/stable/index.html) for this but there are other options). I've included some examples of type hints below that I've taken from the mypy [documentation](https://mypy.readthedocs.io/en/stable/index.html) and [cheat sheet](https://mypy.readthedocs.io/en/stable/cheat_sheet_py3.html), which are both excellent resources. **Note** a lot of these require python 3.9+.
 
@@ -72,7 +72,7 @@ import pandas as pd
 age: int = 30
 name: str = "Steve"
 test_score: float = 72.5
-pass: bool = True
+test_pass: bool = True
 
 # For collections the type of the collection item is in brackets
 x: list[int] = [1, 5]
@@ -82,7 +82,7 @@ x: dict[str, float] = {"field": 2.0}
 
 from typing import Callable, Iterator, Union, Optional
 
-# This is how you annotate a function definition,
+# This is how you annotate a function definition
 def stringify(num: int) -> str:
     return str(num)
 
