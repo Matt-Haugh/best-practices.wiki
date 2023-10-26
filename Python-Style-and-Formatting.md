@@ -3,7 +3,7 @@ DRAFT
 Introduction
 ------------
 
-Python is an incredibly forgiving programming language, making it attractive for beginners but also all too easy to overlook some bad habits. The consequences of these bad habits can range from code that is difficult to read, to errors and unexpected outputs. As a busy data scientist it may seem tempting to think that it’s sufficient for your code to run correctly and leave it at that. However, in most cases there will be other people reading and possibly using your code for a number of reasons:
+Python is an incredibly forgiving programming language, making it accessible for beginners but also all too easy to overlook some bad habits. The consequences of these bad habits can range from code that is difficult to read, to errors and unexpected outputs. As a busy data scientist it may seem tempting to think that it’s sufficient for your code to run correctly and leave it at that. However, in most cases there will be other people reading and possibly using your code for a number of reasons:
 
 *   You are working on a team
     
@@ -14,7 +14,7 @@ Python is an incredibly forgiving programming language, making it attractive for
 *   Your code will be reviewed (i.e. a merge request)
     
 
-Fortunately there are several tools ([isort](https://github.com/PyCQA/isort), [flake8](https://flake8.pycqa.org/en/latest/index.html), [mypy](https://mypy.readthedocs.io/en/stable/index.html) and [black](https://black.readthedocs.io/en/stable/index.html)) we can use that make following the guidelines trivial. In this guide, we’ll provide an overview of good python styling and explain how to use the above tools to format code and highlight errors. **Note**, this topic only covers formatting, best practice relating to the quality of python code (including principles like Single-Responsibility) will be covered in a separate guide.
+Fortunately there are several tools ([isort](https://github.com/PyCQA/isort), [flake8](https://flake8.pycqa.org/en/latest/index.html), [mypy](https://mypy.readthedocs.io/en/stable/index.html) and [black](https://black.readthedocs.io/en/stable/index.html)) we can use that make following best practices trivial. In this guide, we’ll provide an overview of good python styling and explain how to use the above tools to format code and highlight errors. **Note**, this topic only covers formatting, best practice relating to the quality of python code (including principles like Single-Responsibility) will be covered in a separate guide.
 
 Guide
 -----
