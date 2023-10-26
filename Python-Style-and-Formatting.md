@@ -168,7 +168,7 @@ ignore = E121, E126, E203, E226, E24, E704, W503
 exclude = path_to/excluded_file.py
 ```
 
-Note: in the above example, no configuration is required for mypy but we've provided an example of how to specify packages which shouldn't be type checked. This is typically done if the package itself doesn't have type hints, some packages require installation of a [stub file](https://mypy.readthedocs.io/en/stable/stubs.html) which is a separate package containing the type information ([e.g. pandas stub](https://pypi.org/project/pandas-stubs/)).
+Note: in the above example, no configuration is required for mypy but we've provided an example of how to specify packages which shouldn't be type checked by mypy. This is typically done if the package itself doesn't have type hints. A better option however is to install a [stub files](https://mypy.readthedocs.io/en/stable/stubs.html) for the package if available. Stub files contain the type information for packages([e.g. pandas stub](https://pypi.org/project/pandas-stubs/)) and can be installed to enable type checking.
 
 #### Git Hooks and Pre-commit 
 
