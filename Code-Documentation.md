@@ -1,5 +1,3 @@
-DRAFT
-
 Introduction
 ------------
 
@@ -7,21 +5,22 @@ Code documentation is text you write alongside your code to explain what the cod
 
 Good documentation is very important during both development and deployment, as it provides mental context for both your future self, your collaborators and other stakeholders. Additionally, well documented code enhances the on-boarding experience of new users. You won't always be available to everyone who might use your code, so good documentation effectively scales the longevity and impact of your work. Finally, alongside automated testing, documentation can guard against future changes to the code base having unintended consequences.
 
-In the following guide we’ll cover the topics below:
-
-*   Docstrings
+#### Contents:
+* [Guide](#guide)
+    * [Documentation within Code](#documentation-within-code)
+        * [Docstrings](#docstrings)
+        * [Block and Inline Comments](#block-and-inline-comments)
+    * [README Files](#readme-files)
+    * [Publishing Documentation](#publishing-documentation)
+    * [Using Sphinx to Deploy to GitLab Pages](#using-sphinx-to-deploy-to-gitlab-pages)
+* [Useful Links](#useful-links)
+* [Recommendations](#recommendations)
+* [Additional Tips](#additional-tips)
     
-*   Comments
-    
-*   ReadMe files
-    
-*   Automated documentation publishing using Sphinx
-    
-
 Guide
 -----
 
-### Documentation within code
+### Documentation within Code
 
 #### Docstrings
 
@@ -150,7 +149,7 @@ a = re.compile(
 
 **Note:** Typically, inline comments should start at least 2 spaces away from the code with the comment character `#`, followed by at least one space before the text of the comment itself. However, as you can see in the colors example above it is sometimes useful to align comments to improve readability (your linter may disagree however 🙂 ).
 
-#### README Files
+### README Files
 
 Every repository should contain a README.md file in it’s root (or docs) directory. A README file is a markdown document explaining in brief what a project does, how to install it and who to contact if you’ve further questions. Code repository hosting platforms, such as github and gitlab, often render the README file on the repository landing page. Therefore, they are an important aspect of project documentation as they’re often the first item a user looks at when encountering your code.
 
@@ -168,9 +167,6 @@ The README should provide the following pieces of information:
     
 *   Who maintains and contributes to the project
     
-
-We will create a [cookiecutter](https://drivendata.github.io/cookiecutter-data-science/) repository template will contain a README.md file which is already formatted to have headings for the suggested content and a layout for the default repository structure.
-
 A README file should only provide the information necessary for engineers and data scientists to get started using and contributing to your project. Longer documentation is best suited for wikis.
 
 ### Publishing Documentation:
@@ -191,10 +187,10 @@ General steps to setup and use Sphinx:
     
 6.  Ensure that the docs/build dir is in your .gitignore file
     
-7.  You can now build your docs locally by running the `make html` in the terminal, however a better way of doing this is to setup your project CI/CD pipeline to build the docs and host them on your code repository platform every time you push to the main branch
+7.  You can now build your docs locally by running the `make html` in the terminal, however a better way of doing this is to setup your project CI pipeline to build the docs and host them on your code repository platform every time you push to the main branch
     
 
-The steps above will be made easier by providing templates as part of a project cookiecutter template, however we recommend that the usage.rst and index.rst files are customised to best suit the project you’re working on.
+The steps above can be made easier by leveraging cookiecutter templates, however I'd recommend that the usage.rst and index.rst files are customised to best suit the project you’re working on.
 
 #### Using Sphinx to Deploy to **GitLab** Pages
 
@@ -225,9 +221,6 @@ pages:
 
 **Note** your GitLab repository will need to have CI/CD runners enabled for this to work.
 
-**TODO:** Describe how to setup sphinx to deploy to Azure DevOps
-**TODO:** Describe how to setup sphinx to deploy to GitHub
-
 Useful Links
 ------------
 
@@ -247,8 +240,8 @@ Useful Links
 
 [Eugene Yan's ML Design Doc Template](https://github.com/eugeneyan/ml-design-docs)
 
-Best Practice Suggestions
---------------------------
+Recommendations
+---------------
 
 *   Every module should have a docstring
     
