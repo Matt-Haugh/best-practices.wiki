@@ -36,7 +36,7 @@ Guide
 
 #### PEP 8
 
-[PEP 8](https://peps.python.org/pep-0008/) is the official style guide for python. It provides guidance on the formatting conventions to be used in order to increase the readability and consistency of python. The conventions cover topics such as line length, spacing, operators and line breaks, naming conventions, etc. As Kenneth Reitz has made an excellent [guide](https://pep8.org), we won't list the individual conventions here. A nice tenant of PEP 8 is that "Foolish Consistency is the Hobgoblin of Little Minds", in other words use your own judgement and break the guidelines when they aren't practically applicable.
+[PEP 8](https://peps.python.org/pep-0008/) is the official style guide for python. It provides guidance on the formatting conventions to be used in order to increase the readability and consistency of python. The conventions cover topics such as line length, spacing, operators and line breaks, naming conventions, etc. As Kenneth Reitz has made an excellent [guide](https://pep8.org), we won't list the individual conventions here. A nice tenant of PEP 8 is that "Foolish Consistency is the Hobgoblin of Little Minds", in other words use your own judgement and [break](#when-and-how-to-overrule-the-guidelines) the guidelines when they aren't practically applicable.
 
 When going through the conventions you'll notice that there are several instances where two or more options are valid, in these cases it best to make a decision on which option is the default for your codebase. A good example of this is breaking lines before or after operators:
 
@@ -57,7 +57,7 @@ income = (gross_wages
           - student_loan_interest)
 ```
 
-The tools used to flag style issues or automatically apply styling, are typically configured with sensible defaults to cover these cases. However, it's pretty straightforward to change these if your preferences differ from the defaults. For example, the configuration for flake8 shown later in this guide is setup to ignore W503 (line break before binary operator) but will flag W504 (line break after binary operator) as a style warning.
+The tools used to flag style issues or automatically apply styling, are typically configured with sensible defaults to cover these cases. However, it's pretty straightforward to change these if your preferences differ from the defaults. For example, the [configuration](#flake8-config) for flake8 shown later in this guide is setup to ignore W503 (line break before binary operator) but will flag W504 (line break after binary operator) as a style warning.
 
 #### Import Statements
 
@@ -194,7 +194,7 @@ ignore_missing_imports = true
 ```
 
 flake8 configuration in the .flake8 file placed in the project root
-
+<a name="flake8-config"></a>
 ```java
 [flake8]
 max-line-length = 88
