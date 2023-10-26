@@ -88,6 +88,7 @@ def stringify(num: int) -> str:
 
 # You can use types specified by imported packages
 def generate_test_df() -> pd.DataFrame:
+    test_data = {"col1": [0, 1, 2, 3], "col2": ["a", "b", "c", "d"]}
     df = pd.DataFrame(data=test_data)
     return df
 
