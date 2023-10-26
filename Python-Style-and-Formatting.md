@@ -130,7 +130,7 @@ In the previous section we mention mypy as a tool that can be used to highlight 
 
 Black is different, in that it is a tool that can be used to automatically format code to comply with style guidelines rather than flag errors. Again this can be run when code is being written (it can be configured to run automatically when a file is saved) or be automatically applied as part of a CI pipeline. The use of black is a personal preference, I prefer to see issues highlighted and address them myself so I can both be aware of the mistakes I commonly make and choose the best solution in edge cases where breaking the guidelines may result in more readable code (see [below](#when-and-how-to-overrule-the-guidelines)). However, in instances such as being tasked with refactoring a whole repository, black massively speeds things up.
 
-In this section we’ll cover how to set the following tools up:
+In the next section we’ll cover setting up a common configuration for the following tools:
 
 *   black - a strict automated code formatter
     
@@ -139,12 +139,10 @@ In this section we’ll cover how to set the following tools up:
 *   flake8 - a tool that checks for code style and programming errors
 
 *   mypy - a tool that provides static type checking for python
-    
-When using VSCode, to enable linting using flake8 simply set the interpreter path to the project conda environment and make sure flake8 is installed. Errors and style warnings will then be displayed whenever a file is saved, using the rules specified by flake8 configuration file in the project root.
 
 #### Configuration
 
-Configuration files can be added to the project root and version controlled to ensure that both contributors and CI pipelines are using the same setup to constentantly format code. Black, isort and mypy use a common configuration file, `pyproject.toml`, which is specified by [PEP 518](https://www.python.org/dev/peps/pep-0518/) and contains the build system requirements and settings for Python projects. Flake8 doesn’t use this file and instead a `.flake8` file must be placed in the project root. The settings below will ensure that isort and flake8 work in manner that is compatible with the formatting conventions used by black (as far as I'm aware, mypy shouldn't need to be configured to align with black).
+Configuration files can be added to the project root and version controlled to ensure that both contributors and CI pipelines are using the same setup to constentantly format code. Black, isort and mypy use a common configuration file, `pyproject.toml`, which is specified by [PEP 518](https://www.python.org/dev/peps/pep-0518/) and contains the build system requirements and settings for Python projects. Flake8 doesn’t use this file and instead a `.flake8` file must be placed in the project root (there are good alternatives to flake8 if you'd like to avoid this). The settings below will ensure that isort and flake8 work in manner that is compatible with the formatting conventions used by black (as far as I'm aware, mypy shouldn't need to be configured to align with black).
 
 black, isort and mypy config in the pyproject.toml file placed in the project root
 
@@ -188,13 +186,13 @@ ignore = E121, E126, E203, E226, E24, E704, W503
 exclude = path_to/excluded_file.py
 ```
 
-Note: in the above example, no configuration is required for mypy but we've provided an example of how to specify packages which shouldn't be type checked by mypy. This is typically done if the package itself doesn't have type hints. A better option however is to install a [stub files](https://mypy.readthedocs.io/en/stable/stubs.html) for the package if available. Stub files contain the type information for packages([e.g. pandas stub](https://pypi.org/project/pandas-stubs/)) and can be installed to enable type checking.
+**Note 1:** In the above example, no configuration is required for mypy but we've provided an example of how to specify packages which shouldn't be type checked by mypy. This is typically done if the package itself doesn't have type hints. A better option however is to install a [stub files](https://mypy.readthedocs.io/en/stable/stubs.html) for the package if available. Stub files contain the type information for packages([e.g. pandas stub](https://pypi.org/project/pandas-stubs/)) and can be installed to enable type checking.
+
+**Note 2:** When using VSCode, to enable linting ensure that the interpreter path is set to the project environment. Errors and style warnings will then be displayed whenever a file is saved, using the rules specified by flake8 configuration file in the project root.
 
 #### Git Hooks and Pre-commit 
 
 Git hooks are scripts that run when you run git commands, typically these are used to run code quality checks to ensure that code with basic errors are caught before they are committed to a repository. [Pre-commit](https://pre-commit.com/) is a tool that is used to simplify configuration and management of git hooks, allowing a setup to be packaged with a code repository. Using pre-commit is as simple as installing the package in your project environment and creating a configuration file (`.pre-commit-config.yaml` see below for example contents) in the project root directory. Then in the terminal run the following command `pre-commit install` and the setup should be complete and the checks will run next time you make a commit. Pre-commit is very flexible and can be configured to run only on specific commands and with multiple different checks. The example configuration below will run isort, flake8 and mypy every time a commit is made and highlight errors in the code. It is also possible to disable specific checks (i.e. `SKIP=flake8 git commit -m "foo"`) or all pre-commit checks (i.e. `git commit -m "foo" --no-verify`) if required.
-
-TODO: Use in CI/CD setups
 
 Sample pre-commit configuration .pre-commit-config.yaml
 ```
