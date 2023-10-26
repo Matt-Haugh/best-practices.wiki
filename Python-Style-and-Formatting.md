@@ -16,6 +16,21 @@ Python is an incredibly forgiving programming language, making it accessible for
 
 Fortunately there are several tools ([isort](https://github.com/PyCQA/isort), [flake8](https://flake8.pycqa.org/en/latest/index.html), [mypy](https://mypy.readthedocs.io/en/stable/index.html) and [black](https://black.readthedocs.io/en/stable/index.html)) we can use that make following best practices trivial. In this guide, we’ll provide an overview of good python styling and explain how to use the above tools to format code and highlight errors. **Note**, this topic only covers formatting, best practice relating to the quality of python code (including principles like Single-Responsibility) will be covered in a separate guide.
 
+#### Contents:
+* [Guide](#guide)
+    * [Python Style and Formatting Conventions](#python-style-and-formatting-conventions)
+        * [PEP 8](#pep-8)
+        * [Import Statements](#import-statements)
+        * [Type Hints](#type-hints)
+    * [Linting and Error Detection](#linting-and-error-detection)
+        * [Overview](#overview)
+        * [Configuration](#configuration)
+        * [Git Hooks and Pre-commit](#git-hooks-and-pre-commit)
+* [When and How to Overrule the Guidelines](#when-and-how-to-overrule-the-guidelines)
+* [Useful Links](#useful-links)
+* [Recommendations](#recommendations)
+* [Additional Tips](#additional-tips)
+
 Guide
 -----
 
@@ -57,9 +72,9 @@ One notable exception to this is [future-imports](https://docs.python.org/3/libr
 
 Wildcard imports (`from <module> import *`) should be avoided, as they make it unclear which names are present in the namespace, confusing both readers and many automated tools.
 
-#### Type hints
+#### Type Hints
 
-Programming languages can be either dynamically or statically typed. With dynamically typed languages the type of a variable (i.e. string, int etc.) is known/determined at run-time and not at compile-time. Statically typed languages on the other hand, require specification of variable type at compile-time. Dynamic typing can allow a faster and more flexible programming experience relative to statically typed languages, however with this comes the considerable downside of potentially making bugs more difficult to detect and trace. Python is dynamically typed, but does facilitate static typing through type hints. In a data science workflow, it's typically fine to leverage dynamic typing when exploring potential solutions, but as soon as you start to package up your code in a module it's best to use type hints to reduce the likelihood of bugs and errors. Additionally, type hints serve as a form of documentation, enhancing the readability of your code.
+Programming languages can be either dynamically or statically typed. With dynamically typed languages the type of a variable (i.e. string, int etc.) is known/determined at run-time and not at compile-time. Statically typed languages on the other hand, require specification of variable type at compile-time (thus variable types need to be specified when writing code). Dynamic typing can allow a faster and more flexible programming experience relative to statically typed languages, however with this comes the considerable downside of potentially making bugs more difficult to detect and trace. Python is dynamically typed, but does facilitate static typing through type hints. In a data science workflow, it's typically fine to leverage dynamic typing when exploring potential solutions, but as soon as you start to package up your code in a module it's best to use type hints to reduce the likelihood of bugs and errors. Additionally, type hints serve as a form of documentation, enhancing the readability of your code.
 
 To leverage static typing in python there are two essentials tools, 1 the [typing](https://docs.python.org/3/library/typing.html) module in the standard library which provides extended type annotations, and 2 a program to perform static type checking (we'll use [mypy](https://mypy.readthedocs.io/en/stable/index.html) for this but there are other options). I've included some examples of type hints below that I've taken from the mypy [documentation](https://mypy.readthedocs.io/en/stable/index.html) and [cheat sheet](https://mypy.readthedocs.io/en/stable/cheat_sheet_py3.html), which are both excellent resources. **Note** while typing was introduced in python 3.5, some of these features require python 3.9+. Once your code contains type hints, type checkers like mypy will leverage this information to highlight errors in your IDE (e.g. VSCode) which would otherwise only be detected at runtime. The setup for mypy is detailed in the next section.
 
@@ -79,8 +94,6 @@ x: list[int] = [1, 5]
 
 # For mappings, we need the types of both keys and values
 x: dict[str, float] = {"field": 2.0}
-
-from typing import Callable, Iterator, Union, Optional
 
 # This is how you annotate a function definition
 def stringify(num: int) -> str:
@@ -107,7 +120,7 @@ x: str | None = "something" if some_condition() else None
 x: Optional[str] = "something" if some_condition() else None
 ```
 
-### Automated formatting and CI/CD
+### Linting and Error Detection
 
 #### Overview
 
@@ -197,7 +210,7 @@ repos:
 ```
 Note: the type dependencies for mypy must be included in the `additional_dependencies` argument and `--follow-imports=silent` prevents mypy from reporting errors in files which have not changed when working with a local package.
 
-#### When and how to overrule the guidelines
+### When and How to Overrule the Guidelines
 
 As with most things, there are exceptions to the rule. From time to time, strict adherence to the PEP8 guidelines can make your code less readable, in these instances we can add an inline comment instructing flake8 and black to ignore a specific guidelines. For example, if you have written a line that strays over the recommended line length and breaking it up makes the code harder to read you can add the following comment to the end of the line which will prevent flake8 and black from flagging or correcting specific violations: `# noqa : E501`. Note that the E501 is specified, so that only a line length violation is ignored.
 
@@ -223,9 +236,9 @@ When using VSCode, to enable linting using flake8 simply set the interpreter pat
 Useful Links
 ------------
 
-[flake8 Documentation](https://flake8.pycqa.org/en/latest/index.html)
-
 [black Documentation](https://black.readthedocs.io/en/stable/index.html)
+
+[flake8 Documentation](https://flake8.pycqa.org/en/latest/index.html)
 
 [isort Documentation](https://pycqa.github.io/isort/index.html)
 
@@ -235,8 +248,10 @@ Useful Links
 
 [Pre-commit](https://pre-commit.com/)
 
-Best Practice Suggestions
---------------------------
+[typing Documentation](https://typing.readthedocs.io/en/latest/index.html)
+
+Recommendations
+---------------
 
 *   All projects should use black, isort, mypy and flake8 to ensure that code quality is consistently high
     
