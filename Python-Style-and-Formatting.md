@@ -27,7 +27,6 @@ Fortunately there are several tools ([isort](https://github.com/PyCQA/isort), [f
 * [When and How to Overrule the Guidelines](#when-and-how-to-overrule-the-guidelines)
 * [Useful Links](#useful-links)
 * [Recommendations](#recommendations)
-* [Additional Tips](#additional-tips)
 
 Guide
 -----
