@@ -267,6 +267,8 @@ Useful Links
 
 [typing Documentation](https://typing.readthedocs.io/en/latest/index.html)
 
+[Xiang Zhu: Python Lint and Formatting](https://copdips.com/2021/01/python-lint-and-format.html)
+
 Recommendations
 ---------------
 
