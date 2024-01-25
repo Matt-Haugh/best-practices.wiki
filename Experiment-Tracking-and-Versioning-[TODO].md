@@ -32,8 +32,6 @@ Useful Links
 
 [Etsy blog post on observability](https://www.etsy.com/codeascraft/towards-machine-learning-observability-at-etsy)
 
-[git rebase](https://docs.gitlab.com/ee/topics/git/git_rebase.html)
-
 
 Best Practice Suggestions
 --------------------------
